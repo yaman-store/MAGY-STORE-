@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة تحكم MAGY STORE</title>
+<script src="config.js"></script>
+<style>
+:root{--bg:#F5F8FD;--surface:#fff;--fg:#14305A;--muted:#5B6B82;--line:#DCE6F3;--soft:#EAF1FB;--accent:#1769C8;--accent-fg:#fff;--ok:#1F7A4D;--bad:#B3261E;--warn:#9A6200}
+@media(prefers-color-scheme:dark){:root{--bg:#0D1524;--surface:#15233A;--fg:#E8F0FF;--muted:#9FB1CC;--line:#263A5A;--soft:#1B2B47;--accent:#5AA2FF;--accent-fg:#06182F;--ok:#5FD39A;--bad:#FF8A80;--warn:#F5C26B;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin-inline:auto;padding-block:20px 60px}
+h1{font-size:1.4rem;margin:0}
+h2{font-size:1.1rem;margin:0 0 10px}
+header.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;min-width:0;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:1px}
+.btn{border:0;border-radius:8px;padding:9px 16px;background:var(--accent);color:var(--accent-fg);font-weight:600;cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--fg)}
+.btn.bad{background:var(--bad);color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+label{display:block;font-size:.88rem;color:var(--muted);margin-bottom:4px}
+.grid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 18px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.msg{padding:10px 14px;border-radius:10px;margin-bottom:12px;background:var(--soft)}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--bad)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:860px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th{background:var(--soft);font-size:.85rem;color:var(--muted);white-space:nowrap}
+td input[type=number]{width:96px}
+td input.s{width:70px}
+.name{min-width:220px}
+.name small{display:block;color:var(--muted)}
+.order{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface);margin-bottom:10px}
+.order .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pill{display:inline-block;border-radius:99px;padding:2px 12px;background:var(--soft);font-size:.82rem}
+.order ul{margin:8px 0;padding-inline-start:20px}
+.muted{color:var(--muted)}
+.code{direction:ltr;text-align:left;background:var(--soft);padding:10px;border-radius:8px;overflow-x:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input,.tools select{max-width:320px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>لوحة تحكم <span id="sname">MAGY STORE</span></h1>
+  <div id="who" hidden><span class="muted" id="email"></span> <button class="btn ghost" id="logout" type="button">تسجيل الخروج</button></div>
+</header>
+
+<section id="setup" class="card" hidden>
+  <h2>لوحة التحكم غير مفعّلة بعد</h2>
+  <p>المتجر يعمل حاليًا بالبيانات المدمجة. لتفعيل اللوحة اتبع الخطوات في ملف <b>README-AR.txt</b>، ثم ضع بيانات مشروعك في ملف <b>config.js</b>:</p>
+  <div class="code">SUPABASE_URL: "https://xxxx.supabase.co",<br>SUPABASE_ANON_KEY: "..."</div>
+</section>
+
+<section id="login" class="card" hidden style="max-width:420px;margin-inline:auto">
+  <h2>تسجيل دخول المدير</h2>
+  <form id="lf" autocomplete="on">
+    <div style="margin-bottom:10px"><label for="em">البريد الإلكتروني</label><input id="em" type="email" autocomplete="username" required dir="ltr"></div>
+    <div style="margin-bottom:14px"><label for="pw">كلمة المرور</label><input id="pw" type="password" autocomplete="current-password" required dir="ltr"></div>
+    <button class="btn" type="submit" id="lbtn">دخول</button>
+  </form>
+  <div id="lmsg" class="msg err" role="alert" hidden style="margin-top:12px"></div>
+</section>
+
+<section id="app" hidden>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-t="products" aria-selected="true">المنتجات</button>
+    <button class="tab" role="tab" data-t="orders" aria-selected="false">الطلبات</button>
+    <button class="tab" role="tab" data-t="add" aria-selected="false">إضافة منتج</button>
+  </div>
+  <div id="msg" class="msg" role="status" hidden></div>
+
+  <div id="t-products">
+    <div class="tools"><input id="pq" type="search" placeholder="ابحث بالاسم أو الرقم" aria-label="بحث"><select id="pc" aria-label="القسم"><option value="">كل الأقسام</option></select></div>
+    <p class="muted">عدّل السعر أو التقييم ثم اضغط حفظ. "السعر قبل الخصم" يظهر مشطوبًا مع شارة الخصم. اترك التقييم فارغًا إذا لم يكن لديك مراجعات حقيقية.</p>
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>المنتج</th><th>السعر</th><th>قبل الخصم</th><th>التقييم (من 5)</th><th>عدد المراجعات</th><th>ظاهر</th><th>جديد</th><th></th></tr></thead>
+      <tbody id="pb"></tbody>
+    </table></div>
+  </div>
+
+  <div id="t-orders" hidden>
+    <div class="tools"><select id="os" aria-label="حالة الطلب"><option value="">كل الحالات</option></select><button class="btn ghost" id="oref" type="button">تحديث</button></div>
+    <div id="ol"></div>
+  </div>
+
+  <div id="t-add" hidden>
+    <form id="af" class="card">
+      <div class="grid2">
+        <div><label for="a-ar">اسم المنتج بالعربية *</label><input id="a-ar" required maxlength="200"></div>
+        <div><label for="a-en">الاسم بالإنجليزية</label><input id="a-en" dir="ltr" maxlength="200"></div>
+        <div><label for="a-cat">القسم *</label><select id="a-cat"></select></div>
+        <div><label for="a-brand">العلامة</label><input id="a-brand" dir="ltr" value="PTG" maxlength="60"></div>
+        <div><label for="a-price">السعر (جنيه) *</label><input id="a-price" type="number" min="0" step="0.01" required></div>
+        <div><label for="a-old">السعر قبل الخصم</label><input id="a-old" type="number" min="0" step="0.01"></div>
+        <div><label for="a-size">الحجم أو الوزن</label><input id="a-size" maxlength="60"></div>
+        <div><label for="a-file">صورة المنتج</label><input id="a-file" type="file" accept="image/png,image/jpeg,image/webp"></div>
+      </div>
+      <div style="margin:12px 0"><label for="a-desc">الوصف</label><textarea id="a-desc" rows="3" maxlength="800"></textarea></div>
+      <div style="margin:12px 0"><label for="a-url">أو رابط صورة (https)</label><input id="a-url" dir="ltr" placeholder="https://..."></div>
+      <button class="btn" type="submit" id="abtn">إضافة المنتج</button>
+    </form>
+  </div>
+</section>
+</div>
+
+<script src="admin.js" defer></script>
+</body>
+</html>
